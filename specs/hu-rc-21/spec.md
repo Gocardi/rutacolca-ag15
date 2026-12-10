@@ -26,4 +26,19 @@ Escenario: cancelación por clima de un tour caro
   Dado un pago de S/ 520.00
   Cuando el operador cancela por clima
   Entonces el reembolso es S/ 520.00 y se deriva a un supervisor
+
+Escenario: cancelación del cliente con 24 horas exactas
+  Dado un pago de S/ 100.00
+  Cuando el cliente cancela 24 horas antes
+  Entonces el reembolso es S/ 50.00 (50 %) y no se deriva
+
+Escenario: intento de calcular el reembolso de un pago de cero soles
+  Dado un pago de S/ 0.00
+  Cuando el cliente cancela 10 horas antes
+  Entonces se rechaza la entrada con ValueError
+
+Escenario: reembolso exactamente igual al límite del agente
+  Dado un pago de S/ 300.00 y un límite del agente de S/ 300.00
+  Cuando el cliente cancela 80 horas antes
+  Entonces el reembolso es S/ 300.00 (100 %) y no se deriva
 ```
