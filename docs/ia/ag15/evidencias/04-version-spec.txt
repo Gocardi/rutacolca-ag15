@@ -1,0 +1,17 @@
+Ejecucion auxiliar (stdlib) | tests/test_reembolso.py | MODULO=rutacolca.reembolso
+PASA  test_porcentaje_por_anticipacion_del_cliente(100, 100)
+PASA  test_porcentaje_por_anticipacion_del_cliente(72, 100)
+PASA  test_porcentaje_por_anticipacion_del_cliente(71.9, 50)
+PASA  test_porcentaje_por_anticipacion_del_cliente(24, 50)
+PASA  test_porcentaje_por_anticipacion_del_cliente(23.9, 0)
+PASA  test_porcentaje_por_anticipacion_del_cliente(0, 0)
+PASA  test_clima_y_operador_devuelven_todo('clima',)
+PASA  test_clima_y_operador_devuelven_todo('operador',)
+PASA  test_redondeo_mitad_hacia_arriba()
+PASA  test_deriva_a_supervisor_segun_la_politica()
+PASA  test_rechaza_entradas_invalidas('0', 10, 'cliente')
+PASA  test_rechaza_entradas_invalidas('-5', 10, 'cliente')
+PASA  test_rechaza_entradas_invalidas('20000', 10, 'cliente')
+PASA  test_rechaza_entradas_invalidas('100', -1, 'cliente')
+PASA  test_rechaza_entradas_invalidas('100', 10, 'lluvia')
+Total: 15 passed, 0 failed

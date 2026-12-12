@@ -1,0 +1,5 @@
+Ejecucion auxiliar (stdlib) | tests_ia/test_reembolso_ia.py | MODULO=borrador_ia.reembolso_v0
+PASA  test_reembolso_completo()
+PASA  test_reembolso_medio()
+PASA  test_clima()
+Total: 3 passed, 0 failed
