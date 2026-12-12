@@ -38,6 +38,7 @@ def pruebas_y_cobertura(modulo):
     entorno = {**os.environ, "MODULO": modulo, "PYTHONIOENCODING": "utf-8"}
     with TemporaryDirectory(prefix="ag15-") as temporal:
         reporte = Path(temporal) / "cobertura.json"
+        entorno["COVERAGE_FILE"] = str(Path(temporal) / ".coverage")
         resultado = correr(
             [
                 sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests",
@@ -76,7 +77,7 @@ def seguridad(archivo):
 
 def complejidad(archivo):
     informe = salida_json(["radon", "cc", "-j", str(archivo)], (0,))
-    bloques = informe.get(str(archivo), [])
+    bloques = informe[str(archivo)]
     if not isinstance(bloques, list):
         raise ValueError("Radon reportó un error de análisis.")
     maxima = max((bloque["complexity"] for bloque in bloques), default=0)
