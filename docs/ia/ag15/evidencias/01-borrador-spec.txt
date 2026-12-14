@@ -1,17 +1,12 @@
-Ejecucion auxiliar (stdlib) | tests/test_reembolso.py | MODULO=borrador_ia.reembolso_v0
-PASA  test_porcentaje_por_anticipacion_del_cliente(100, 100)
-FALLA test_porcentaje_por_anticipacion_del_cliente(72, 100): AssertionError:
-PASA  test_porcentaje_por_anticipacion_del_cliente(71.9, 50)
-PASA  test_porcentaje_por_anticipacion_del_cliente(24, 50)
-PASA  test_porcentaje_por_anticipacion_del_cliente(23.9, 0)
-PASA  test_porcentaje_por_anticipacion_del_cliente(0, 0)
-PASA  test_clima_y_operador_devuelven_todo('clima',)
-PASA  test_clima_y_operador_devuelven_todo('operador',)
-FALLA test_redondeo_mitad_hacia_arriba(): AssertionError:
-FALLA test_deriva_a_supervisor_segun_la_politica(): AssertionError:
-FALLA test_rechaza_entradas_invalidas('0', 10, 'cliente'): AssertionError: DID NOT RAISE ValueError
-FALLA test_rechaza_entradas_invalidas('-5', 10, 'cliente'): AssertionError: DID NOT RAISE ValueError
-FALLA test_rechaza_entradas_invalidas('20000', 10, 'cliente'): AssertionError: DID NOT RAISE ValueError
-FALLA test_rechaza_entradas_invalidas('100', -1, 'cliente'): AssertionError: DID NOT RAISE ValueError
-FALLA test_rechaza_entradas_invalidas('100', 10, 'lluvia'): AssertionError: DID NOT RAISE ValueError
-Total: 7 passed, 8 failed
+$ MODULO=borrador_ia.reembolso_v0 python -m pytest -q --tb=no tests
+.F......FFFFFFF                                                          [100%]
+=========================== short test summary info ===========================
+FAILED tests/test_reembolso.py::test_porcentaje_por_anticipacion_del_cliente[72-100]
+FAILED tests/test_reembolso.py::test_redondeo_mitad_hacia_arriba - AssertionE...
+FAILED tests/test_reembolso.py::test_deriva_a_supervisor_segun_la_politica - ...
+FAILED tests/test_reembolso.py::test_rechaza_entradas_invalidas[0-10-cliente]
+FAILED tests/test_reembolso.py::test_rechaza_entradas_invalidas[-5-10-cliente]
+FAILED tests/test_reembolso.py::test_rechaza_entradas_invalidas[20000-10-cliente]
+FAILED tests/test_reembolso.py::test_rechaza_entradas_invalidas[100--1-cliente]
+FAILED tests/test_reembolso.py::test_rechaza_entradas_invalidas[100-10-lluvia]
+8 failed, 7 passed in 0.04s

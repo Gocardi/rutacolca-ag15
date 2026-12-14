@@ -1,9 +1,10 @@
-FALLA 1. Pruebas de la spec       .ag15-venv\Scripts\python.exe: No module named pytest
-FALLA 2. Cobertura >= 90 %        sin reporte de pytest-cov
-FALLA 3. Estilo y errores         verificaci├│n incompleta (ruff: [WinError 2] El sistema no puede encontrar el archivo especificado)
-FALLA 4. Seguridad (bandit)       verificaci├│n incompleta (bandit: [WinError 2] El sistema no puede encontrar el archivo especificado)
-PASA  5. Complejidad <= 10        m├íxima 4
+$ python calidad/verificar.py rutacolca.reembolso
+PASA  1. Pruebas de la spec       15 passed in 0.08s
+PASA  2. Cobertura >= 90 %        91 %
+PASA  3. Estilo y errores         sin avisos
+PASA  4. Seguridad (bandit)       sin hallazgos medios o altos
+PASA  5. Complejidad <= 10        máxima 4
 PASA  6. Dependencias aprobadas   solo stdlib, aprobadas o internas
-PASA  7. Regla de la pol├¡tica     usa politica.LIMITE_AGENTE
+PASA  7. Regla de la política     usa politica.LIMITE_AGENTE
 
-Resultado: 3/7 compuertas
+Resultado: 7/7 compuertas

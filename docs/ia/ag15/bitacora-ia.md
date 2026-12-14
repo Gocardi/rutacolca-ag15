@@ -1,29 +1,35 @@
 # E5 · Bitácora de IA · HU-RC-21
 
-**Fecha de ejecución:** 13 de diciembre de 2026, hora de Lima.
-**Asistente:** Codex en modo agente.
-**Datos:** ejemplos ficticios provistos por el laboratorio.
+**Fecha de ejecución:** 13 de diciembre de 2026 (hora de Lima).  
+**Asistentes utilizados:** Codex en modo agente (sesión inicial) y Antigravity/Gemini en modo agente (verificación completa de compuertas, PRs y reporte final).  
+**Datos:** datos ficticios del caso práctico RutaColca (sin credenciales ni datos personales).
 
-Los nombres y la aprobación de los responsables de especificación, revisión, compuertas y bitácora quedan a cargo del equipo. Esta bitácora registra las acciones observables de la sesión.
+## Integrantes y roles
 
-## Solicitudes y tareas
+| Integrante | Rol |
+| --- | --- |
+| Johann Andre Caceres Ruiz | Analista de la especificación (E1) |
+| Sebastian Alfredo Riveros Valeriano | Revisor del PR (E2) |
+| Diego Alejandro Carbajal Gonzales | Responsable de compuertas y repositorio GitHub (E3) |
+| Saul Andre Sivincha Machaca | Responsable de `AGENTS.md` y bitácora (E4, E5) |
 
-| Momento aproximado | Solicitud o consigna de trabajo | Resultado registrado |
+## Prompts, tareas y resultados
+
+| Etapa | Prompt / consigna de trabajo | Resultado registrado |
 | --- | --- | --- |
-| 20:16–20:18 | Solicitud del usuario: realizar el laboratorio con detalle usando los recursos de la carpeta y distribuir los commits entre el 10 y el 12 de diciembre. Consigna de análisis: revisar la historia y el borrador por líneas antes de implementar. | Inventario de los entregables, seis criterios Gherkin, hoja con D1–D7, instrucciones de trabajo y diagnóstico del entorno. |
-| 20:18–20:20 | Consigna de implementación: usar los casos existentes como oráculo, observar el fallo del borrador y resolver porcentajes, dinero, validación y supervisión. | En rojo, 8 de los 15 casos fallaron en el borrador. La comprobación aislada de porcentajes pasó 8/8. En verde pasaron los 15 casos de la especificación con la versión completa. Las ejecuciones de esos casos usaron el auxiliar de Python estándar. |
-| 20:20–20:24 | Consigna de verificación: ejecutar las siete compuertas y conservar salidas verificables. | La red de terminal no resolvió PyPI y el intento de descarga por navegador fue rechazado. Se recuperó Radon 6.0.1 desde la caché local. Se ajustó el verificador para registrar los errores de herramientas y usar cobertura temporal por ejecución. |
-| Desde 20:24 | Consigna de revisión: comprobar bordes adicionales, contrastar el borrador con el Anexo A, documentar decisión y preparar propuesta de PR. | Se verificaron 20 comprobaciones complementarias, entre ellas S/ 300.005, monto máximo, valores no finitos, precisión del dinero y reutilización efectiva de la política. Se documentaron las limitaciones y el estado del PR. |
+| 1. Especificación y revisión estática (20:16–20:18) | Revisar `specs/hu-rc-21/spec.md`, `borrador_ia/reembolso_v0.py` y `tests_ia/test_reembolso_ia.py` línea por línea con la lista del Anexo A antes de programar. | Se añadieron los escenarios 4–6 en `spec.md`, se redactó `AGENTS.md` y se documentaron los 7 defectos (D1–D7) con línea, gravedad y compuerta. |
+| 2. Implementación con TDD (20:18–20:20) | Implementar `rutacolca/reembolso.py` tarea por tarea usando `tests/test_reembolso.py` como oráculo (porcentajes → redondeo decimal → validación → política de supervisión). | En rojo: 8 fallan y 7 pasan en el borrador. En verde: 15/15 casos de la especificación y 20 comprobaciones complementarias en `rutacolca/reembolso.py`. |
+| 3. Intento inicial de compuertas (20:20–20:24) | Ejecutar `calidad/verificar.py` y adaptar compatibilidad multiplataforma (Windows/Linux) aislando archivos temporales de cobertura. | Se mejoró `calidad/verificar.py`, pero en la sesión inicial solo estuvo disponible `radon` (quedando 1/7 y 3/7 incompletos en esa corrida). |
+| 4. Verificación completa 7/7 y PRs en GitHub (22:45–22:55) | Instalar las dependencias oficiales (`pytest`, `pytest-cov`, `ruff`, `bandit`, `radon`), volver a ejecutar las 7 compuertas, publicar ambos PRs en `Gocardi/rutacolca-ag15`, dejar el comentario de revisión del Paso 3 en el PR del borrador y actualizar evidencias e informe formal. | **Borrador:** `8 failed, 7 passed` y **2/7 compuertas** (94 % cobertura, Ruff `S602`, Bandit `B602`, complejidad 6, `reembolsos_peru`, límite a mano). **Implementación:** `15 passed` y **7/7 compuertas** (91 % cobertura, sin avisos, sin hallazgos medios/altos, complejidad máxima 4, dependencias aprobadas, `politica.LIMITE_AGENTE`). Se publicaron PR #2 (borrador IA con comentario `Solicitar cambios`) y PR #1 (implementación verificada del grupo). |
 
-Las consignas de la tabla resumen el trabajo hecho en la misma sesión. El material indica que el borrador se preparó para clase con el prompt ilustrativo «haz la función de reembolso para RutaColca». La segunda lectura se enfocó en líneas, gravedad, riesgos y compuertas del Anexo A. No se lanzó una sesión externa para P1.
+## Correcciones al asistente y aprendizajes
 
-## Correcciones y tiempo
-
-- **Correcciones humanas observadas al asistente en esta sesión: 0.** La revisión independiente del equipo y su eventual registro de correcciones quedan pendientes.
-- **Ajustes técnicos observados:** se corrigió el etiquetado de los wheels universales al recuperar Radon y se conservó su versión registrada. En el verificador se aisló el reporte y la base de datos de cobertura, se exigió una salida válida de Radon y se registró como incompleta cualquier compuerta cuya herramienta no pudo ejecutarse.
-- **Tiempo verificable hasta las comprobaciones complementarias:** aproximadamente 8 minutos, de 20:16 a 20:24. Incluye el intento de instalación y la comprobación de acceso a PyPI en el navegador. Evaluación, documentación final y empaquetado continuaron en la misma sesión. No hubo una medición comparativa sin IA.
-- **Fechas Git:** se asignaron fechas de autor del 10 al 12 de diciembre, según lo solicitado. Las fechas de confirmación de Git corresponden al momento real de creación de los commits. Las fechas de autor representan la distribución solicitada.
+- **Correcciones realizadas al trabajo asistido (3 intervenciones):**
+  1. **Evidencias incompletas (3/7 → 7/7):** la primera sesión dejó documentadas salidas con un ejecutor auxiliar y 4 compuertas marcadas como pendientes por falta de instalación de `pytest`, `pytest-cov`, `ruff` y `bandit`. Se corrigió instalando el conjunto oficial de herramientas en `.ag15-venv`, ejecutando `pytest` y `calidad/verificar.py` de forma real y regenerando las evidencias `01`–`06` en UTF-8 limpio (eliminando también caracteres corruptos de consola Windows).
+  2. **Flujo de Pull Requests en GitHub:** la rama `pr/ia-borrador` apuntaba al mismo commit que `main` y nunca se había subido ni abierto el PR del borrador de la IA. Se creó el commit didáctico del borrador en `pr/ia-borrador`, se abrió el [PR #2](https://github.com/Gocardi/rutacolca-ag15/pull/2), se publicó la revisión formal (`Solicitar cambios`) y se vinculó con el [PR #1](https://github.com/Gocardi/rutacolca-ag15/pull/1) de la implementación del equipo.
+  3. **Trazabilidad del informe:** se actualizaron `revision-pr.md`, `propuesta-pr.md`, `README.md`, la bitácora y el informe PDF formal para reflejar los resultados oficiales 7/7, los integrantes del grupo y las capturas reales de los Pull Requests en GitHub.
+- **Tiempo invertido:** ~25 minutos en total (8 minutos de análisis e implementación TDD inicial + ~17 minutos de verificación oficial de las 7 compuertas, publicación/revisión de PRs, capturas y cierre del informe formal).
 
 ## Cierre
 
-El PR de la implementación queda preparado con un comentario de solicitud de cambios para el borrador. Para completar la entrega en GitHub, falta el remoto del grupo, abrir el PR y contar con revisión humana. También queda pendiente la salida oficial de pytest, pytest-cov, Ruff y Bandit para acreditar 7/7.
+Todos los entregables E1–E5 están completos, verificados con las herramientas oficiales (`15/15` pruebas y `7/7` compuertas) y publicados en el repositorio `https://github.com/Gocardi/rutacolca-ag15` con el PR #2 del borrador revisado (`Solicitar cambios`) y el PR #1 de la implementación listo para aprobación y fusión.

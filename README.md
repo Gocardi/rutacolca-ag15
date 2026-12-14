@@ -1,19 +1,23 @@
 # RutaColca · Laboratorio AG-15
 
-Trabajo de Construcción de Software, UNSA, 2026-B. La historia HU-RC-21 calcula el reembolso por cancelación y determina si corresponde derivarlo a supervisión.
+Trabajo grupal de Construcción de Software, EPIS-UNSA, 2026-B. La historia **HU-RC-21** calcula el reembolso por cancelación de una reserva y determina si corresponde derivarlo a un supervisor.
+
+**Repositorio:** https://github.com/Gocardi/rutacolca-ag15  
+**PR del borrador de IA (Solicitar cambios):** https://github.com/Gocardi/rutacolca-ag15/pull/2  
+**PR de la implementación del equipo (7/7 compuertas):** https://github.com/Gocardi/rutacolca-ag15/pull/1
 
 | Entregable | Archivo |
 | --- | --- |
 | E1 · Especificación con seis escenarios | [spec.md](specs/hu-rc-21/spec.md) |
 | E2 · Hoja de revisión, decisión y socialización | [revision-pr.md](docs/ia/ag15/revision-pr.md) |
-| E3 · Implementación y evidencias | [reembolso.py](rutacolca/reembolso.py), [evidencias](docs/ia/ag15/evidencias/) |
+| E3 · Implementación y evidencias (15/15 y 7/7) | [reembolso.py](rutacolca/reembolso.py), [evidencias](docs/ia/ag15/evidencias/) |
 | E4 · Instrucciones para el asistente | [AGENTS.md](AGENTS.md) |
 | E5 · Bitácora | [bitacora-ia.md](docs/ia/ag15/bitacora-ia.md) |
-| Propuesta para abrir el PR | [propuesta-pr.md](docs/ia/ag15/propuesta-pr.md) |
+| Propuesta de PR | [propuesta-pr.md](docs/ia/ag15/propuesta-pr.md) |
 
 ## Reproducir en PowerShell
 
-Desde esta carpeta, con Python 3.12 y acceso a las dependencias aprobadas:
+Desde esta carpeta, con Python 3.12 y las dependencias aprobadas:
 
 ```powershell
 python -m venv .venv
@@ -30,13 +34,13 @@ python -m pytest -q tests
 python calidad/verificar.py rutacolca.reembolso
 ```
 
-Para Bash, usar `source .venv/bin/activate` y `MODULO=borrador_ia.reembolso_v0 python -m pytest -q tests` para dirigir la primera ejecución al borrador. El borrador solo se importa con los datos de las pruebas provistas. Las compuertas de la implementación también se ejecutan en GitHub Actions al abrir el PR.
+Para Bash, usar `source .venv/bin/activate` y `MODULO=borrador_ia.reembolso_v0 python -m pytest -q tests`.
 
-## Evidencia obtenida
+## Evidencia verificada
 
-- El ejecutor auxiliar aplicó las aserciones de los archivos originales. Obtuvo 7/15 en el borrador, 3/3 en las pruebas del PR y 15/15 en la implementación.
-- El verificador confirmó complejidad, dependencias y política para la implementación. Las compuertas de pytest, cobertura, Ruff y Bandit quedan pendientes en un entorno con las dependencias instaladas.
-- El índice de [evidencias](docs/ia/ag15/evidencias/README.md) detalla los comandos y resultados. La rama `trabajo/ag15` contiene la entrega. La publicación requiere un remoto del grupo y su revisión.
+- **Borrador de la IA (`borrador_ia.reembolso_v0`):** `8 failed, 7 passed` en `tests/`, `3 passed` en `tests_ia/` y **2/7 compuertas** en `calidad/verificar.py` (cobertura 94 %, complejidad máxima 6; fallan pruebas, Ruff `S602`, Bandit `B602`, dependencia no aprobada `reembolsos_peru` y límite escrito a mano).
+- **Implementación del equipo (`rutacolca.reembolso`):** **15/15 pruebas** en `tests/`, **7/7 compuertas** en `calidad/verificar.py` (cobertura 91 %, sin avisos en Ruff, sin hallazgos medios o altos en Bandit, complejidad máxima 4, dependencias aprobadas y uso de `politica.LIMITE_AGENTE`) y 20 comprobaciones adicionales de bordes.
+- Todas las salidas oficiales están registradas en [docs/ia/ag15/evidencias/](docs/ia/ag15/evidencias/README.md).
 
 ## Ejemplo de uso
 

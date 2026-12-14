@@ -1,9 +1,10 @@
-FALLA 1. Pruebas de la spec       .ag15-venv\Scripts\python.exe: No module named pytest
-FALLA 2. Cobertura >= 90 %        sin reporte de pytest-cov
-FALLA 3. Estilo y errores         verificaci├│n incompleta (ruff: [WinError 2] El sistema no puede encontrar el archivo especificado)
-FALLA 4. Seguridad (bandit)       verificaci├│n incompleta (bandit: [WinError 2] El sistema no puede encontrar el archivo especificado)
-PASA  5. Complejidad <= 10        m├íxima 6
+$ python calidad/verificar.py borrador_ia.reembolso_v0
+FALLA 1. Pruebas de la spec       8 failed, 7 passed in 0.12s
+PASA  2. Cobertura >= 90 %        94 %
+FALLA 3. Estilo y errores         S602
+FALLA 4. Seguridad (bandit)       B602
+PASA  5. Complejidad <= 10        máxima 6
 FALLA 6. Dependencias aprobadas   reembolsos_peru
-FALLA 7. Regla de la pol├¡tica     l├¡mite escrito a mano
+FALLA 7. Regla de la política     límite escrito a mano
 
-Resultado: 1/7 compuertas
+Resultado: 2/7 compuertas
