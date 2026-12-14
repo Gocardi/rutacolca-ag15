@@ -1,0 +1,20 @@
+PASA 120.00 | 72 h | cliente: {'monto': Decimal('120.00'), 'porcentaje': 100, 'requiere_supervisor': False}
+PASA 120.25 | 30 h | cliente: {'monto': Decimal('60.13'), 'porcentaje': 50, 'requiere_supervisor': False}
+PASA 520.00 | 5 h | clima: {'monto': Decimal('520.00'), 'porcentaje': 100, 'requiere_supervisor': True}
+PASA 100.00 | 24 h | cliente: {'monto': Decimal('50.00'), 'porcentaje': 50, 'requiere_supervisor': False}
+PASA 300.00 | 80 h | cliente: {'monto': Decimal('300.00'), 'porcentaje': 100, 'requiere_supervisor': False}
+PASA 300.005 | 80 h | cliente: {'monto': Decimal('300.01'), 'porcentaje': 100, 'requiere_supervisor': True}
+PASA 300.004 | 80 h | cliente: {'monto': Decimal('300.00'), 'porcentaje': 100, 'requiere_supervisor': False}
+PASA 10000.00 | 0 h | operador: {'monto': Decimal('10000.00'), 'porcentaje': 100, 'requiere_supervisor': True}
+PASA 300.01 | 23.999 h | cliente: {'monto': Decimal('0.00'), 'porcentaje': 0, 'requiere_supervisor': False}
+PASA 120.24999999999999999999999999999 | 30 h | cliente: {'monto': Decimal('60.12'), 'porcentaje': 50, 'requiere_supervisor': False}
+PASA ValueError: ('0', 10, 'cliente')
+PASA ValueError: ('10000.01', 0, 'operador')
+PASA ValueError: ('NaN', 30, 'cliente')
+PASA ValueError: ('Infinity', 30, 'cliente')
+PASA ValueError: ('10', 'Infinity', 'clima')
+PASA ValueError: ('10', 'no numerico', 'clima')
+PASA ValueError: ('10', 2, 'lluvia')
+PASA reutilizacion efectiva de la politica de supervisores
+PASA precision con un contexto decimal del llamador reducido
+PASA firma de tres parametros

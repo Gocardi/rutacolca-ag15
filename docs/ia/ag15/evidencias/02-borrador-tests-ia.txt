@@ -1,0 +1,9 @@
+$ python -m pytest -v --no-header tests_ia
+============================= test session starts =============================
+collecting ... collected 3 items
+
+tests_ia/test_reembolso_ia.py::test_reembolso_completo PASSED            [ 33%]
+tests_ia/test_reembolso_ia.py::test_reembolso_medio PASSED               [ 66%]
+tests_ia/test_reembolso_ia.py::test_clima PASSED                         [100%]
+
+============================== 3 passed in 0.01s ==============================
